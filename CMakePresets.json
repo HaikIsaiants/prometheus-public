@@ -1,0 +1,86 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-vcpkg",
+      "displayName": "Windows Release with vcpkg",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-vcpkg",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static"
+      }
+    },
+    {
+      "name": "windows-msys2",
+      "displayName": "Windows Release with MSYS2",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/windows-msys2",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "C:/msys64/mingw64",
+        "CMAKE_C_COMPILER": "C:/msys64/mingw64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:/msys64/mingw64/bin/g++.exe"
+      }
+    },
+    {
+      "name": "windows-msys2-rust",
+      "displayName": "Windows Release with MSYS2 and Rust",
+      "inherits": "windows-msys2",
+      "binaryDir": "${sourceDir}/build/windows-msys2-rust",
+      "cacheVariables": {
+        "PROMETHEUS_BUILD_RUST_CORE": "ON",
+        "Python3_EXECUTABLE": "${sourceDir}/.venv/Scripts/python.exe"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-vcpkg",
+      "configurePreset": "windows-vcpkg",
+      "configuration": "Release"
+    },
+    {
+      "name": "windows-msys2",
+      "configurePreset": "windows-msys2",
+      "configuration": "Release"
+    },
+    {
+      "name": "windows-msys2-rust",
+      "configurePreset": "windows-msys2-rust",
+      "configuration": "Release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "windows-vcpkg",
+      "configurePreset": "windows-vcpkg",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "windows-msys2",
+      "configurePreset": "windows-msys2",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "windows-msys2-rust",
+      "configurePreset": "windows-msys2-rust",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

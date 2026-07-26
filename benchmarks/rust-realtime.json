@@ -1,0 +1,148 @@
+{
+  "recorded": "2026-07-23",
+  "context": "two_local_windows_runs",
+  "platform": {
+    "computer": "Lenovo 83FD",
+    "processor": "Intel Core i9-14900HX",
+    "logical_processors": 32,
+    "operating_system": "Windows 11",
+    "python": "3.12.10"
+  },
+  "configuration": {
+    "scenario": "powered_descent_v1",
+    "scenario_sha256": "00bf52d6f8e8c8db2e7974b24b9332f106f3e4a138c78e3ee32201eccc45748b",
+    "instance_count": 4,
+    "control_rate_hz": 200,
+    "reference_interval_ns": 5000000,
+    "minimum_simulated_seconds_per_instance": 21.860000000000003,
+    "control_tick_count": 17488,
+    "percentile_method": "deterministic_reservoir",
+    "percentile_sample_count": 8192,
+    "paced": true,
+    "priority_class": "high",
+    "fsw_thread_scheduler": "mmcss_pro_audio_critical"
+  },
+  "provenance": {
+    "sim_sha256": "eccff97bde5bca4dc9d2a7f0350aed5636dec095f753972dbc3e509b52003d19",
+    "realtime_harness_sha256": "d553618d086b8c5a29fb0298725fc666ed0285be3f6ff35c57e9f5954c1913c8",
+    "lab_harness_sha256": "c7d42f334a061bffc5159b6bdea65f299fc1ea0b68e09375db3c3c19bda54947"
+  },
+  "rust": {
+    "executable": "prometheus_fsw_rust",
+    "fsw_sha256": "f9b02e060f23ea195f6a17bb95cb941156539d9c3b2a12835cc3f64c01628f70",
+    "input_hash": "94dc1347df371423c5e0688ff99ecdcdaa76cea1302e8dd723417259c518a6ba",
+    "evidence_sha256": "fd8364b477afe921820282632906d3cf6831a5c033037504d9d2e344620e2e63",
+    "telemetry_hash": "a9b9bc2133d085b0",
+    "identical_instance_telemetry_hashes": true,
+    "touchdown": true,
+    "constraints_satisfied": true,
+    "guidance_jobs": 1692,
+    "guidance_overruns": 0,
+    "guidance_drops": 0,
+    "timing_series": {
+      "flight_loop_compute": {
+        "measurement": "fsw_batch_decode_to_serialization",
+        "samples": 17488,
+        "misses": 0,
+        "minimum_latency_ns": 240200,
+        "mean_latency_ns": 415786,
+        "p50_latency_ns": 397300,
+        "p95_latency_ns": 660790,
+        "p99_latency_ns": 708209,
+        "maximum_latency_ns": 1112100
+      },
+      "external_control_path": {
+        "measurement": "sensor_batch_write_start_to_command_read",
+        "samples": 17488,
+        "misses": 0,
+        "minimum_latency_ns": 321200,
+        "mean_latency_ns": 686845,
+        "p50_latency_ns": 683950,
+        "p95_latency_ns": 1026870,
+        "p99_latency_ns": 1106518,
+        "maximum_latency_ns": 2978700
+      },
+      "scheduled_release": {
+        "measurement": "scheduled_control_release_to_command_read",
+        "samples": 17488,
+        "misses": 0,
+        "minimum_latency_ns": 321600,
+        "mean_latency_ns": 689295,
+        "p50_latency_ns": 690100,
+        "p95_latency_ns": 1039945,
+        "p99_latency_ns": 1125854,
+        "maximum_latency_ns": 2979600
+      },
+      "release_lateness": {
+        "measurement": "planned_release_to_actual_release",
+        "samples": 17488,
+        "misses": 0,
+        "minimum_latency_ns": 100,
+        "mean_latency_ns": 2450,
+        "p50_latency_ns": 500,
+        "p95_latency_ns": 1000,
+        "p99_latency_ns": 8108,
+        "maximum_latency_ns": 1403800
+      }
+    }
+  },
+  "comparison": {
+    "executable": "prometheus_fsw_compare",
+    "fsw_sha256": "b2454513fd0970820aaaae04e440a2430de9a1967988fca4705fe1b7a66731f9",
+    "input_hash": "dc55864076e26729971694b7f397daa59406cd21b363826c4f79c09f0ff1ce53",
+    "evidence_sha256": "141db9c20b7d55cb3e1846d1132ce7faa6b9c268565059e6e89e6b288b89423c",
+    "telemetry_hash": "a9b9bc2133d085b0",
+    "identical_instance_telemetry_hashes": true,
+    "touchdown": true,
+    "constraints_satisfied": true,
+    "guidance_jobs": 1692,
+    "guidance_overruns": 0,
+    "guidance_drops": 0,
+    "timing_series": {
+      "flight_loop_compute": {
+        "measurement": "fsw_batch_decode_to_serialization",
+        "samples": 17488,
+        "misses": 0,
+        "minimum_latency_ns": 248200,
+        "mean_latency_ns": 401036,
+        "p50_latency_ns": 395100,
+        "p95_latency_ns": 644445,
+        "p99_latency_ns": 695454,
+        "maximum_latency_ns": 1116100
+      },
+      "external_control_path": {
+        "measurement": "sensor_batch_write_start_to_command_read",
+        "samples": 17488,
+        "misses": 0,
+        "minimum_latency_ns": 347800,
+        "mean_latency_ns": 674807,
+        "p50_latency_ns": 675600,
+        "p95_latency_ns": 972015,
+        "p99_latency_ns": 1089045,
+        "maximum_latency_ns": 2324100
+      },
+      "scheduled_release": {
+        "measurement": "scheduled_control_release_to_command_read",
+        "samples": 17488,
+        "misses": 0,
+        "minimum_latency_ns": 348200,
+        "mean_latency_ns": 676736,
+        "p50_latency_ns": 674300,
+        "p95_latency_ns": 991400,
+        "p99_latency_ns": 1115136,
+        "maximum_latency_ns": 2324600
+      },
+      "release_lateness": {
+        "measurement": "planned_release_to_actual_release",
+        "samples": 17488,
+        "misses": 0,
+        "minimum_latency_ns": 100,
+        "mean_latency_ns": 1928,
+        "p50_latency_ns": 500,
+        "p95_latency_ns": 1000,
+        "p99_latency_ns": 4554,
+        "maximum_latency_ns": 1119500
+      }
+    }
+  }
+}

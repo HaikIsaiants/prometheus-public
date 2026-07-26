@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "name": "navigation_degradation",
+      "scenario": "scenarios/navigation_faults.scn",
+      "expected_injected_fault_mask": 31,
+      "expected_flight_fault_mask": 17,
+      "expect_touchdown": true
+    },
+    {
+      "name": "partial_thrust_loss",
+      "scenario": "scenarios/propulsion_faults.scn",
+      "expected_injected_fault_mask": 32,
+      "expected_flight_fault_mask": 20,
+      "expect_touchdown": true
+    },
+    {
+      "name": "actuator_guidance_degradation",
+      "scenario": "scenarios/actuator_faults.scn",
+      "expected_injected_fault_mask": 384,
+      "expected_flight_fault_mask": 16,
+      "expect_touchdown": true
+    }
+  ]
+}

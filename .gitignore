@@ -1,0 +1,12 @@
+build*/
+flight/rust/target/
+.venv/
+__pycache__/
+out/
+*.h5
+*.html
+*.npz
+*.bin
+*.log
+.idea/
+.vscode/

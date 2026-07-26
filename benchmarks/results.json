@@ -1,0 +1,133 @@
+{
+  "recorded": "2026-07",
+  "context": "single_local_windows_run",
+  "platform": {
+    "computer": "Lenovo 83FD",
+    "processor": "Intel Core i9-14900HX",
+    "physical_cores": 24,
+    "logical_processors": 32,
+    "operating_system": "Windows 11",
+    "python": "3.12.10"
+  },
+  "monte_carlo": {
+    "trajectory_count": 50000,
+    "workers": 24,
+    "seed": 43004,
+    "fault_probability": 0.02,
+    "faulted_trajectories": 990,
+    "replayed_trajectories": 2,
+    "matching_replay_hashes": true,
+    "bootstrap_samples": 2000,
+    "position_rmse_m": 0.0817814654766535,
+    "position_rmse_bootstrap_95_m": [
+      0.08165452532586118,
+      0.08191754678870138
+    ],
+    "attitude_rmse_deg": 0.11438857689812537,
+    "attitude_rmse_bootstrap_95_deg": [
+      0.1140309457533694,
+      0.11472637503713785
+    ],
+    "touchdown_count": 49962,
+    "touchdown_rate": 0.99924,
+    "touchdown_wilson_95": [
+      0.9989570812418109,
+      0.9994462122554209
+    ],
+    "within_2m_count": 49881,
+    "within_2m_rate": 0.99762,
+    "within_2m_wilson_95": [
+      0.9971529755917043,
+      0.9980105668129353
+    ],
+    "all_landing_constraints_count": 49462,
+    "all_landing_constraints_rate": 0.98924,
+    "all_landing_constraints_wilson_95": [
+      0.9882973532988616,
+      0.990107476663853
+    ],
+    "horizontal_error_median_m": 0.10286377311208811,
+    "horizontal_error_p95_m": 0.3112866123565262,
+    "touchdown_speed_median_mps": 1.2255941596199058,
+    "tilt_median_deg": 0.2125643043100561,
+    "fuel_reserve_median": 0.6246066141622544
+  },
+  "realtime": {
+    "instance_count": 4,
+    "control_rate_hz": 200,
+    "minimum_simulated_seconds_per_instance": 21.860000000000003,
+    "reference_interval_ns": 5000000,
+    "guidance_jobs": 1692,
+    "guidance_overruns": 0,
+    "guidance_drops": 0,
+    "touchdown": true,
+    "identical_telemetry_hashes": true,
+    "timing_series": {
+      "flight_loop_compute": {
+        "measurement": "fsw_batch_decode_to_serialization",
+        "samples": 17488,
+        "percentile_method": "deterministic_reservoir",
+        "percentile_sample_count": 8192,
+        "misses": 0,
+        "minimum_latency_ns": 245800,
+        "mean_latency_ns": 417800,
+        "p50_latency_ns": 388550,
+        "p95_latency_ns": 602760,
+        "p99_latency_ns": 773045,
+        "maximum_latency_ns": 1966500
+      },
+      "external_control_path": {
+        "measurement": "sensor_batch_write_start_to_command_read",
+        "samples": 17488,
+        "percentile_method": "deterministic_reservoir",
+        "percentile_sample_count": 8192,
+        "misses": 10,
+        "minimum_latency_ns": 397900,
+        "mean_latency_ns": 730605,
+        "p50_latency_ns": 663850,
+        "p95_latency_ns": 1092880,
+        "p99_latency_ns": 2685768,
+        "maximum_latency_ns": 11539800
+      },
+      "scheduled_release": {
+        "measurement": "scheduled_control_release_to_command_read",
+        "samples": 17488,
+        "percentile_method": "deterministic_reservoir",
+        "percentile_sample_count": 8192,
+        "misses": 41,
+        "minimum_latency_ns": 398400,
+        "mean_latency_ns": 789122,
+        "p50_latency_ns": 669250,
+        "p95_latency_ns": 1567135,
+        "p99_latency_ns": 3195608,
+        "maximum_latency_ns": 24593700
+      },
+      "release_lateness": {
+        "measurement": "planned_release_to_actual_release",
+        "samples": 17488,
+        "percentile_method": "deterministic_reservoir",
+        "percentile_sample_count": 8192,
+        "misses": 18,
+        "minimum_latency_ns": 100,
+        "mean_latency_ns": 58518,
+        "p50_latency_ns": 500,
+        "p95_latency_ns": 144860,
+        "p99_latency_ns": 1725924,
+        "maximum_latency_ns": 23964500
+      }
+    }
+  },
+  "automated_tests": {
+    "tests": 83,
+    "failures": 0,
+    "skipped": 0
+  },
+  "fault_campaign": {
+    "scenario_count": 3,
+    "scenarios": [
+      "navigation_degradation",
+      "partial_thrust_loss",
+      "actuator_guidance_degradation"
+    ]
+  }
+}
